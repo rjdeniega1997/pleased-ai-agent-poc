@@ -15,6 +15,7 @@ export function WorkflowsView() {
   const { state, update } = useWorkspace()
   const [selectedId, setSelectedId] = useState(state.workflows[0]?.id)
   const selected = state.workflows.find((workflow) => workflow.id === selectedId) ?? state.workflows[0]
+  const linkedAgents = state.agents.filter((agent) => agent.workflowIds.includes(selected.id))
 
   function createWorkflow() {
     const workflow = createBlankWorkflow(makeId('wf'), `Untitled workflow ${state.workflows.length + 1}`, new Date().toISOString())
@@ -65,6 +66,11 @@ export function WorkflowsView() {
           <div>
             <h2 className="text-lg font-semibold">{selected.name}</h2>
             <p className="text-sm text-muted-foreground">{selected.description}</p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {linkedAgents.length > 0
+                ? `Used by ${linkedAgents.map((agent) => agent.name).join(', ')}`
+                : 'Not connected to any agent yet'}
+            </p>
           </div>
           <WorkflowCanvas nodes={selected.nodes} edges={selected.edges} />
           <section aria-labelledby="history-heading" className="rounded-xl border border-border bg-card">

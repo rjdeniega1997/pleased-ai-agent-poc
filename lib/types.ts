@@ -23,6 +23,7 @@ export type Agent = {
   languages: string[]
   status: AgentStatus
   skillIds: string[]
+  workflowIds: string[]
   knowledgeIds: string[]
   integrationIds: string[]
   allowedActions: string[]

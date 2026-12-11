@@ -12,6 +12,7 @@ export const SEED_AGENTS: Agent[] = [
     languages: ['English', 'Spanish'],
     status: 'Live',
     skillIds: ['missing-deposit', 'failed-payment', 'duplicate-charge', 'refund-status', 'kyc-troubleshooting'],
+    workflowIds: ['wf-missing-deposit'],
     knowledgeIds: ['kb-deposit-faq', 'kb-withdrawal-sop', 'kb-helpcenter'],
     integrationIds: ['zendesk', 'everymatrix', 'stripe', 'sumsub'],
     allowedActions: [
@@ -51,6 +52,7 @@ export const SEED_AGENTS: Agent[] = [
     languages: ['English'],
     status: 'Testing',
     skillIds: ['bet-settlement', 'bonus-dispute', 'wagering-calc', 'game-round'],
+    workflowIds: [],
     knowledgeIds: ['kb-bonus-terms', 'kb-rg-policy', 'kb-helpcenter'],
     integrationIds: ['zendesk', 'everymatrix', 'playtech', 'softswiss'],
     allowedActions: [
@@ -86,6 +88,7 @@ export const SEED_AGENTS: Agent[] = [
     languages: ['English', 'Portuguese'],
     status: 'Draft',
     skillIds: ['onchain-deposit', 'withdrawal-status', 'wrong-network'],
+    workflowIds: [],
     knowledgeIds: ['kb-crypto-networks', 'kb-helpcenter'],
     integrationIds: ['etherscan', 'fireblocks', 'solscan'],
     allowedActions: [
