@@ -5,7 +5,7 @@ import useSWR from 'swr'
 import { createSeedState } from '@/lib/data/seed'
 import type { WorkspaceState } from '@/lib/types'
 
-const CACHE_KEY = 'resolvo-workspace'
+const CACHE_KEY = 'product-pleased-ai-workspace'
 const INITIAL_STATE = createSeedState()
 
 export function useWorkspace() {

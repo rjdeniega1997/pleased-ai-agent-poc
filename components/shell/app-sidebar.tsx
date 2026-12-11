@@ -15,9 +15,9 @@ function Brand() {
         aria-hidden
         className="flex size-8 items-center justify-center rounded-lg bg-primary font-semibold text-primary-foreground"
       >
-        R
+        P
       </span>
-      <span className="font-semibold tracking-tight">Resolvo</span>
+      <span className="font-semibold tracking-tight">Product Pleased AI</span>
     </div>
   )
 }

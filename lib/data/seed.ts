@@ -192,7 +192,7 @@ function buildSteps(spec: ExecutionSpec): ExecutionStep[] {
     ),
     {
       label: 'Evaluate business rules',
-      system: 'Resolvo',
+      system: 'Product Pleased AI',
       status: decisionStatus,
       durationMs: 90,
       request: 'rules.evaluate',

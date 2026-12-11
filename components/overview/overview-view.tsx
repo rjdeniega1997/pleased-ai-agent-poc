@@ -2,19 +2,28 @@
 
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { OutcomeBreakdown } from '@/components/overview/outcome-breakdown'
+import { OverviewHero } from '@/components/overview/overview-hero'
+import { VolumeChart } from '@/components/overview/volume-chart'
 import { PageHeader } from '@/components/shared/page-header'
-import { Metric, StatCard } from '@/components/shared/stat-card'
+import { StatCard } from '@/components/shared/stat-card'
 import { AGENT_TONE, OUTCOME_TONE, StatusPill } from '@/components/shared/status-pill'
 import { Button } from '@/components/ui/button'
+import { DAILY_VOLUME } from '@/lib/data/analytics'
 import { formatDateTime, formatDuration, formatNumber, formatPercent } from '@/lib/format'
 import { useWorkspace } from '@/lib/workspace-store'
 
 export function OverviewView() {
   const { state } = useWorkspace()
   const { executions, agents } = state
-  const resolved = executions.filter((execution) => execution.outcome === 'Resolved').length
-  const resolutionRate = executions.length ? (resolved / executions.length) * 100 : 0
-  const avgSeconds = executions.reduce((sum, execution) => sum + execution.durationSec, 0) / Math.max(executions.length, 1)
+  const today = DAILY_VOLUME[DAILY_VOLUME.length - 1]
+  const yesterday = DAILY_VOLUME[DAILY_VOLUME.length - 2]
+  const inquiriesToday = today.resolved + today.escalated
+  const resolvedDelta = ((today.resolved - yesterday.resolved) / yesterday.resolved) * 100
+  const escalationRate = (today.escalated / inquiriesToday) * 100
+  const sampleSize = Math.max(executions.length, 1)
+  const avgSeconds = executions.reduce((sum, execution) => sum + execution.durationSec, 0) / sampleSize
+  const avgCost = executions.reduce((sum, execution) => sum + execution.cost, 0) / sampleSize
   const liveAgents = agents.filter((agent) => agent.status === 'Live').length
   const recent = executions.slice(0, 6)
 
@@ -24,21 +33,34 @@ export function OverviewView() {
         title="Overview"
         description="How your AI agents are resolving customer inquiries right now."
         actions={
-          <Button variant="outline" size="sm" render={<Link href="/activity" />}>
+          <Button variant="outline" size="sm" nativeButton={false} render={<Link href="/activity" />}>
             View activity
           </Button>
         }
       />
       <div className="flex flex-col gap-6 p-6 lg:p-10">
+        <OverviewHero
+          resolvedToday={today.resolved}
+          delta={resolvedDelta}
+          trend={DAILY_VOLUME}
+          liveAgents={liveAgents}
+          totalAgents={agents.length}
+        />
+
         <section aria-label="Key metrics" className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-          <StatCard label="Resolution rate" value={formatPercent(resolutionRate)} hint="Inquiries closed without a human" />
-          <StatCard label="Inquiries handled" value={formatNumber(executions.length)} hint="Most recent executions" />
+          <StatCard label="Inquiries today" value={formatNumber(inquiriesToday)} hint="Resolved and escalated" />
+          <StatCard label="Escalation rate" value={formatPercent(escalationRate)} hint="Passed to a human team today" />
           <StatCard label="Avg. handling time" value={formatDuration(avgSeconds)} hint="From first message to reply" />
-          <StatCard label="Live agents" value={`${liveAgents} of ${agents.length}`} hint="Currently answering customers" />
+          <StatCard label="Avg. cost per inquiry" value={`€${avgCost.toFixed(2)}`} hint="Across recent executions" />
         </section>
 
         <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
-          <section aria-labelledby="recent-heading" className="rounded-xl border border-border bg-card">
+          <VolumeChart data={DAILY_VOLUME} />
+          <OutcomeBreakdown executions={executions} />
+        </div>
+
+        <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+          <section aria-labelledby="recent-heading" className="rounded-2xl border border-border bg-card">
             <header className="flex items-center justify-between border-b border-border px-5 py-4">
               <h2 id="recent-heading" className="font-semibold">
                 Recent resolutions
@@ -63,7 +85,7 @@ export function OverviewView() {
             </ul>
           </section>
 
-          <section aria-labelledby="agents-heading" className="rounded-xl border border-border bg-card">
+          <section aria-labelledby="agents-heading" className="rounded-2xl border border-border bg-card">
             <header className="border-b border-border px-5 py-4">
               <h2 id="agents-heading" className="font-semibold">
                 Agents
