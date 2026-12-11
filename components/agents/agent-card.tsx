@@ -1,4 +1,4 @@
-import { Bot } from 'lucide-react'
+import Image from 'next/image'
 import { Metric } from '@/components/shared/stat-card'
 import { AGENT_TONE, StatusPill } from '@/components/shared/status-pill'
 import { Button } from '@/components/ui/button'
@@ -32,11 +32,14 @@ export function AgentCard({ agent, onAdvance }: AgentCardProps) {
     >
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-start gap-4">
-          <span
-            aria-hidden
-            className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
-          >
-            <Bot className="size-6" />
+          <span className="relative size-14 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
+            <Image
+              src={`/avatars/${agent.id}.png`}
+              alt=""
+              fill
+              sizes="56px"
+              className="object-cover"
+            />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
